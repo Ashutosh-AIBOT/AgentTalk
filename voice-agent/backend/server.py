@@ -59,6 +59,8 @@ def health():
 
 # Serve static files for Next.js frontend (production bundle)
 from fastapi.staticfiles import StaticFiles
+import utils.transport
+import utils.session
 static_dir = os.path.join(os.path.dirname(__file__), "static")
 if os.path.exists(static_dir):
     app.mount("/", StaticFiles(directory=static_dir, html=True), name="static")
